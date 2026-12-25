@@ -1,0 +1,167 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 16px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #0f1420;
+    color: #e6e9ef;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    padding-left: 12px;
+    border-left: 6px solid #ffb703;
+}
+
+h2,
+h3 {
+    margin-top: 0;
+}
+
+a {
+    color: #ffb703;
+}
+
+/* користувач і вихід */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav a {
+    padding: 6px 16px;
+    background-color: #1a2133;
+    border: 1px solid #2a3550;
+    border-radius: 999px;
+    color: #e6e9ef;
+    text-decoration: none;
+}
+
+nav a:hover {
+    border-color: #ffb703;
+}
+
+/* кругла іконка з першою літерою логіна */
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb703, #fb5607);
+    color: #0f1420;
+    font-weight: bold;
+    line-height: 38px;
+    text-align: center;
+}
+
+/* картка з формою або записом */
+.card {
+    margin-bottom: 20px;
+    padding: 20px 24px;
+    background-color: #1a2133;
+    border: 1px solid #2a3550;
+    border-radius: 12px;
+}
+
+/* вхід і реєстрація: вузька картка по центру */
+.auth {
+    max-width: 380px;
+    margin: 40px auto;
+    border-top: 4px solid #ffb703;
+}
+
+/* запис блогу */
+article {
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+article:hover {
+    transform: translateY(-3px);
+    border-color: #ffb703;
+}
+
+article h3 {
+    margin-bottom: 8px;
+    color: #ffb703;
+}
+
+article p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+time {
+    float: right;
+    font-size: 14px;
+    color: #8a93a8;
+}
+
+/* форма */
+label {
+    display: block;
+    margin-bottom: 4px;
+    color: #8a93a8;
+}
+
+input,
+textarea {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background-color: #0f1420;
+    border: 1px solid #2a3550;
+    border-radius: 6px;
+    color: #e6e9ef;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #ffb703;
+    box-shadow: 0 0 0 3px rgba(255, 183, 3, 0.25);
+}
+
+button {
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #ffb703, #fb8500);
+    border: none;
+    border-radius: 999px;
+    color: #0f1420;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+/* повідомлення про помилку */
+.error {
+    padding: 8px 12px;
+    background-color: #0f1420;
+    border-left: 4px solid #e63946;
+}
+
+footer {
+    margin-top: 24px;
+    border-top: 1px solid #2a3550;
+    font-size: 14px;
+    color: #8a93a8;
+}
