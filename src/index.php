@@ -1,13 +1,7 @@
 <?php
 include "functions.php";
 
-// без входу блог не показуємо
-if (!isset($_SESSION["login"])) {
-    header("Location: login.php");
-    exit;
-}
-
-$login = $_SESSION["login"];
+$login = requireLogin();
 $title = "";
 $text = "";
 $error = "";
@@ -25,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-$posts = getPosts($login);
+$posts = array_reverse(getPosts($login), true); // нові зверху
 ?>
 <!DOCTYPE html>
 <html lang="uk">
@@ -39,7 +33,7 @@ $posts = getPosts($login);
     <header>
         <h1>Мій блог</h1>
         <nav>
-            <span class="avatar"><?= strtoupper($login[0]) ?></span>
+            <a href="avatar.php" class="photo" title="Змінити аватарку"><?= avatar($login) ?></a>
             <span><?= $login ?></span>
             <a href="logout.php">Вийти</a>
         </nav>
@@ -64,11 +58,16 @@ $posts = getPosts($login);
         <?php if (count($posts) === 0): ?>
             <p>Записів поки немає.</p>
         <?php endif; ?>
-        <?php foreach ($posts as $post): ?>
+        <?php foreach ($posts as $id => $post): ?>
             <article class="card">
                 <time><?= $post["date"] ?></time>
                 <h3><?= htmlspecialchars($post["title"]) ?></h3>
                 <p><?= nl2br(htmlspecialchars($post["text"])) ?></p>
+                <form method="post" action="delete.php" class="actions" onsubmit="return confirm('Видалити запис?')">
+                    <a href="edit.php?id=<?= $id ?>" class="button">Змінити</a>
+                    <input type="hidden" name="id" value="<?= $id ?>">
+                    <button type="submit" class="delete">Видалити</button>
+                </form>
             </article>
         <?php endforeach; ?>
     </main>

@@ -14,8 +14,12 @@ docker compose up -d
 
 - `src/register.php` – реєстрація
 - `src/login.php` – вхід
-- `src/index.php` – записи користувача і форма додавання
+- `src/index.php` – профіль: записи користувача і форма додавання
+- `src/edit.php` – зміна свого запису
+- `src/delete.php` – видалення свого запису
+- `src/avatar.php` – завантаження аватарки
 - `src/logout.php` – вихід
 - `src/functions.php` – робота з файлами
 - `src/data/users.txt` – логіни і хеші паролів
 - `src/data/posts_логін.txt` – записи одного користувача
+- `src/avatars` – аватарки користувачів
